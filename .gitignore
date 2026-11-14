@@ -1,0 +1,27 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# Cloned OpenCV Zoo model repos (only the .onnx files we use live in models/)
+face_detection_yunet/
+face_recognition_sface/
+
+# Model weights are downloaded, not committed (see README)
+models/*.onnx
+
+# Downloaded dataset
+data/lfw/
+data/lfw_home/
+
+# Runtime state (contains biometric data / personal encounter history)
+data/memory.json
+data/people_state.json
+data/embeddings.npz
+data/people.json
+
+# Raw evaluation logs and recordings
+experiments/glasses_eval/logs/
+experiments/glasses_eval/recordings/

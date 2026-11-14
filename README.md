@@ -1,0 +1,68 @@
+# Facial Recognition Onboarding (CUXR)
+
+Live face detection + recognition with persistent encounter memory, built on
+OpenCV's YuNet (detection) and SFace (recognition) models, targeting a laptop
+webcam first and the RayNeo X3 Pro glasses second.
+
+## Setup
+
+Requires Python 3.10+.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Models
+
+Download from [OpenCV Zoo](https://github.com/opencv/opencv_zoo) into `models/`:
+
+```bash
+B=https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models
+curl -L -o models/face_detection_yunet_2023mar.onnx  $B/face_detection_yunet/face_detection_yunet_2023mar.onnx
+curl -L -o models/face_recognition_sface_2021dec.onnx $B/face_recognition_sface/face_recognition_sface_2021dec.onnx
+```
+
+Note: cloning the opencv_zoo repo without Git LFS gives ~130-byte pointer files,
+not real models. The real files are ~227 KB (YuNet) and ~37 MB (SFace).
+
+## Run
+
+All commands run from the project root.
+
+```bash
+# Tests
+python -m pytest
+
+# Checkpoint 0: state persists across runs
+python -m experiments.checkpoint0_state Alice
+python -m experiments.checkpoint0_state Alice Bob   # Alice's times_seen keeps growing
+
+# Checkpoint 1: download LFW into data/lfw/, build the seeded split
+python -m experiments.checkpoint1_dataset
+
+# Live webcam with FPS counter (press q to quit)
+python -m src.main
+python -m src.main --source path/to/video.mp4      # replay a recording instead
+```
+
+**macOS SSL error when downloading LFW** (`CERTIFICATE_VERIFY_FAILED`): the
+python.org installer doesn't install root certificates. Either run
+`/Applications/Python 3.x/Install Certificates.command` once, or:
+
+```bash
+pip install certifi
+SSL_CERT_FILE=$(python -m certifi) python -m experiments.checkpoint1_dataset
+```
+
+**Webcam won't open on macOS:** allow camera access for your terminal / VS Code
+in System Settings → Privacy & Security → Camera.
+
+## Layout
+
+- `src/` — application modules (`config.py`, `memory.py`, ...)
+- `tests/` — unit tests
+- `experiments/` — offline experiments and evaluation scripts
+- `models/` — ONNX weights (not committed)
+- `data/` — datasets and runtime state (not committed)
