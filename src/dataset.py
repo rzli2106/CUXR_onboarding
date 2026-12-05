@@ -1,6 +1,6 @@
 """LFW loading and the reproducible enrollment / evaluation / unknown split.
 
-Split rules (from the onboarding spec):
+Split rules:
 - A fixed seed, so every run and every teammate gets the same split.
 - Known identities: their images are divided into an enrollment (gallery) set
   and an evaluation (probe) set. No image is ever in both.
@@ -42,7 +42,7 @@ class Split:
 def load_lfw(resize: float = 0.5, color: bool = True,
              min_faces_per_person: int = config.LFW_MIN_FACES_PER_PERSON) -> LFWData:
     """Load (downloading on first use) LFW people via scikit-learn."""
-    from sklearn.datasets import fetch_lfw_people  # slow import, only when needed
+    from sklearn.datasets import fetch_lfw_people 
 
     lfw = fetch_lfw_people(
         data_home=str(config.LFW_DIR),
@@ -57,7 +57,7 @@ def make_split(targets: np.ndarray,
                enroll_per_person: int = config.SPLIT_ENROLL_PER_PERSON,
                unknown_fraction: float = config.SPLIT_UNKNOWN_FRACTION,
                seed: int = config.SPLIT_SEED) -> Split:
-    """Split image indices into enroll / eval / unknown sets."""
+    """Split image indices into enroll, evaluation, and unknown sets."""
     targets = np.asarray(targets)
     rng = np.random.default_rng(seed)
 
