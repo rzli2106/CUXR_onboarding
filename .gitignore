@@ -21,6 +21,8 @@ data/memory.json
 data/people_state.json
 data/embeddings.npz
 data/people.json
+# Your own enrollment photos, if you use the folder option
+data/enroll_photos/
 
 # Raw evaluation logs and recordings
 experiments/glasses_eval/logs/

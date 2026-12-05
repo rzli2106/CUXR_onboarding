@@ -38,6 +38,28 @@ EMBEDDING_DIM = 128
 # authors); see experiments/checkpoint3_similarity.py for our own measurement.
 RECOGNITION_THRESHOLD = 0.363
 
+# --- Gallery (enrolled people) ---
+# embeddings.npz holds every reference embedding plus which person it belongs
+# to; people.json maps stable internal IDs (person_001) to display names.
+GALLERY_EMBEDDINGS_PATH = DATA_DIR / "embeddings.npz"
+GALLERY_PEOPLE_PATH = DATA_DIR / "people.json"
+
+# --- Enrollment ---
+# Several reference images per person (all kept, not averaged): one photo is
+# fragile under pose, lighting and camera changes.
+ENROLL_MIN_IMAGES = 5
+ENROLL_MAX_IMAGES = 10
+ENROLL_WEBCAM_IMAGES = 8          # how many frames the webcam flow captures
+ENROLL_CAPTURE_INTERVAL_S = 0.6   # gap between captures, so frames differ
+# After the user confirms the next pose (SPACE), wait this long before
+# capturing so they have time to turn their head.
+ENROLL_POSE_SETTLE_S = 1.0
+# Faces smaller than this (box width, px) are too low-detail to enroll from.
+ENROLL_MIN_FACE_PX = 80
+# After capture, an image is dropped if its median similarity to the person's
+# other images is below this (blurry frame, or someone else's photo).
+ENROLL_CONSISTENCY_MIN = RECOGNITION_THRESHOLD
+
 # --- Dataset (Labeled Faces in the Wild, offline experiments) ---
 LFW_DIR = DATA_DIR / "lfw"          # scikit-learn caches the download here
 # Original 250x250 photos (scikit-learn's arrays are cropped + shrunk copies).

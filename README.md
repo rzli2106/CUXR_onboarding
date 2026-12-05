@@ -58,6 +58,31 @@ python -m experiments.checkpoint3_similarity
 python -m experiments.checkpoint3_similarity --people 10 --per-person 3
 ```
 
+### Enrollment and live recognition (Checkpoint 4)
+
+```bash
+# Enroll from the webcam: 3 poses (straight, left, right); press SPACE before each (q cancels)
+python -m src.enroll --name "Richard Li"
+# ...or from a folder of photos (JPEG/PNG, you as the only face; export HEIC to JPEG)
+python -m src.enroll --name "Richard Li" --images data/enroll_photos
+python -m src.enroll --name "Richard Li" --add       # more images (e.g. new lighting)
+python -m src.enroll --name "Richard Li" --replace   # start over
+python -m src.enroll --list
+python -m src.enroll --remove person_001
+
+# Live recognition: name + match score, or Unknown
+python -m src.main
+python -m src.main --threshold 0.5
+
+# Offline FAR/FRR test on held-out LFW images
+# -> experiments/recognition_eval.csv and .png
+python -m experiments.checkpoint4_recognition_eval
+```
+
+Only embeddings are stored (`data/embeddings.npz`, `data/people.json`), never
+photos or frames. Both files, and `data/enroll_photos/`, are gitignored:
+face embeddings are biometric data.
+
 The recognition threshold is `RECOGNITION_THRESHOLD` in `src/config.py`.
 It is a cosine-similarity cutoff, not a probability.
 
