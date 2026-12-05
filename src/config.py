@@ -16,6 +16,19 @@ EXPERIMENTS_DIR = PROJECT_ROOT / "experiments"
 DETECTOR_MODEL = MODELS_DIR / "face_detection_yunet_2023mar.onnx"
 RECOGNIZER_MODEL = MODELS_DIR / "face_recognition_sface_2021dec.onnx"
 
+# Minimum confidence to keep a detection. Lower finds more hard faces
+# (dim, angled, small) but also more false detections.
+DETECTOR_SCORE_THRESHOLD = 0.9
+# Non-maximum suppression: overlapping boxes above this IoU are merged
+# so one face doesn't get several boxes.
+DETECTOR_NMS_THRESHOLD = 0.3
+DETECTOR_TOP_K = 5000             # max candidates considered before NMS
+# Frames wider than this are shrunk before detection (boxes are scaled back).
+# YuNet misses faces larger than ~300 px, i.e. people close to a 720p camera.
+# At 640 px wide, a face fills at most ~half the frame before that happens.
+# None = always detect at full resolution.
+DETECTOR_MAX_INPUT_WIDTH = 640
+
 # --- Dataset (Labeled Faces in the Wild, offline experiments) ---
 LFW_DIR = DATA_DIR / "lfw"          # scikit-learn caches the download here
 LFW_MIN_FACES_PER_PERSON = 20

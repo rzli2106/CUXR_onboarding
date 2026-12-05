@@ -42,9 +42,15 @@ python -m experiments.checkpoint0_state Alice Bob   # Alice's times_seen keeps g
 # Checkpoint 1: download LFW into data/lfw/, build the seeded split
 python -m experiments.checkpoint1_dataset
 
-# Live webcam with FPS counter (press q to quit)
+# Live webcam: face boxes + landmarks, FPS, detection time (press q to quit)
 python -m src.main
 python -m src.main --source path/to/video.mp4      # replay a recording instead
+python -m src.main --score-threshold 0.6           # looser detector
+
+# Checkpoint 2: detection robustness on LFW (darkness / rotation / size)
+python -m experiments.checkpoint2_detection
+# Checkpoint 2: box stability on the webcam (10 s) or a recording
+python -m experiments.checkpoint2_detection --source 0
 ```
 
 **macOS SSL error when downloading LFW** (`CERTIFICATE_VERIFY_FAILED`): the
