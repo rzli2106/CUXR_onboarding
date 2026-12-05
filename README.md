@@ -51,7 +51,15 @@ python -m src.main --score-threshold 0.6           # looser detector
 python -m experiments.checkpoint2_detection
 # Checkpoint 2: box stability on the webcam (10 s) or a recording
 python -m experiments.checkpoint2_detection --source 0
+
+# Checkpoint 3: same- vs different-person cosine scores on LFW enrollment photos
+# -> experiments/similarity_scores.csv and .png, plus a FAR/FRR threshold table
+python -m experiments.checkpoint3_similarity
+python -m experiments.checkpoint3_similarity --people 10 --per-person 3
 ```
+
+The recognition threshold is `RECOGNITION_THRESHOLD` in `src/config.py`.
+It is a cosine-similarity cutoff, not a probability.
 
 **macOS SSL error when downloading LFW** (`CERTIFICATE_VERIFY_FAILED`): the
 python.org installer doesn't install root certificates. Either run

@@ -10,7 +10,7 @@ import pytest
 from src import config
 from src.detector import Face, FaceDetector
 
-LFW_RAW = config.LFW_DIR / "lfw_home" / "lfw_funneled"
+LFW_RAW = config.LFW_RAW_DIR
 needs_lfw = pytest.mark.skipif(not LFW_RAW.exists(), reason="LFW not downloaded")
 
 

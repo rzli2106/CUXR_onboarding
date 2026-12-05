@@ -29,7 +29,7 @@ from src import config, display
 from src.camera import Camera
 from src.detector import FaceDetector
 
-LFW_RAW = config.LFW_DIR / "lfw_home" / "lfw_funneled"
+LFW_RAW = config.LFW_RAW_DIR
 OUT_CSV = config.EXPERIMENTS_DIR / "detection_robustness.csv"
 OUT_PNG = config.EXPERIMENTS_DIR / "detection_robustness.png"
 N_IMAGES = 300

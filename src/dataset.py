@@ -14,6 +14,7 @@ does not depend on image resolution settings.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
@@ -51,6 +52,39 @@ def load_lfw(resize: float = 0.5, color: bool = True,
         color=color,
     )
     return LFWData(lfw.images, lfw.target, lfw.target_names)
+
+
+def lfw_raw_paths(min_faces_per_person: int = config.LFW_MIN_FACES_PER_PERSON,
+                  raw_dir: Path = config.LFW_RAW_DIR) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """File path of the original photo behind every scikit-learn LFW index.
+
+    scikit-learn's arrays are small crops (faces ~45 px), right at YuNet's
+    detection limit, so for detection/recognition we want the original
+    250x250 photos instead. This rebuilds the exact order scikit-learn uses,
+    so index i here is the same image as data.images[i] and as index i in
+    lfw_split.json:
+      1. person folders in sorted order, keeping people with enough photos,
+         each person's files in sorted order;
+      2. labels = position of the name in the sorted list of names;
+      3. a shuffle with np.random.RandomState(42) (scikit-learn's fixed seed).
+
+    Returns (paths, targets, target_names), matching load_lfw()'s layout.
+    """
+    if not raw_dir.is_dir():
+        raise FileNotFoundError(
+            f"{raw_dir} not found; run python -m experiments.checkpoint1_dataset")
+    names, paths = [], []
+    for person_dir in sorted(p for p in raw_dir.iterdir() if p.is_dir()):
+        files = sorted(person_dir.iterdir())
+        if len(files) >= min_faces_per_person:
+            names.extend([person_dir.name.replace("_", " ")] * len(files))
+            paths.extend(files)
+
+    target_names = np.unique(names)
+    targets = np.searchsorted(target_names, names)
+    order = np.arange(len(paths))
+    np.random.RandomState(42).shuffle(order)
+    return np.array(paths, dtype=object)[order], targets[order], target_names
 
 
 def make_split(targets: np.ndarray,

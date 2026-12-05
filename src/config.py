@@ -29,8 +29,19 @@ DETECTOR_TOP_K = 5000             # max candidates considered before NMS
 # None = always detect at full resolution.
 DETECTOR_MAX_INPUT_WIDTH = 640
 
+# --- Recognition (SFace embeddings + cosine similarity) ---
+# SFace turns an aligned 112x112 face into a 128-number vector (embedding).
+EMBEDDING_DIM = 128
+# Two faces are called "the same person" when their cosine similarity is at
+# or above this value. It is a similarity score, NOT a probability.
+# 0.363 is SFace's published reference value (tuned on LFW pairs by the model
+# authors); see experiments/checkpoint3_similarity.py for our own measurement.
+RECOGNITION_THRESHOLD = 0.363
+
 # --- Dataset (Labeled Faces in the Wild, offline experiments) ---
 LFW_DIR = DATA_DIR / "lfw"          # scikit-learn caches the download here
+# Original 250x250 photos (scikit-learn's arrays are cropped + shrunk copies).
+LFW_RAW_DIR = LFW_DIR / "lfw_home" / "lfw_funneled"
 LFW_MIN_FACES_PER_PERSON = 20
 SPLIT_SEED = 42                      # fixed so the enroll/eval split is reproducible
 SPLIT_ENROLL_PER_PERSON = 5          # gallery images per known identity
