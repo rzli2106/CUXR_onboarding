@@ -72,3 +72,21 @@ SPLIT_UNKNOWN_FRACTION = 0.2         # share of identities held out as never-enr
 # --- Persistent state ---
 # Checkpoint 0: simple name -> {times_seen, first_seen, last_seen} store.
 PEOPLE_STATE_PATH = DATA_DIR / "people_state.json"
+
+# --- Encounter memory (Checkpoint 5) ---
+# Per-person encounter records, keyed by person ID (person_001).
+MEMORY_PATH = DATA_DIR / "memory.json"
+# A person not recognized for this long is "gone": the next sighting is a new
+# encounter. Shorter gaps (turning away, briefly blocked, wearer looks away)
+# stay part of the same encounter.
+ABSENCE_GAP_SECONDS = 10
+# A NEW encounter only starts after the person is recognized in this many
+# frames within ENCOUNTER_CONFIRM_WINDOW_S. Filters out one-frame
+# misrecognitions (a stranger briefly scoring above threshold).
+ENCOUNTER_CONFIRM_FRAMES = 3
+ENCOUNTER_CONFIRM_WINDOW_S = 1.0
+# Keep the start/end of only the most recent encounters (count is kept in full).
+ENCOUNTER_HISTORY_MAX = 50
+# While someone is in view, write memory.json at most this often (it is also
+# saved immediately when an encounter starts or ends, and on exit).
+MEMORY_SAVE_INTERVAL_S = 5.0

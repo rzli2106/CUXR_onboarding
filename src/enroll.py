@@ -31,6 +31,7 @@ from src.detector import FaceDetector
 from src.embeddings import Embedder
 from src.enrollment import WebcamCapture, drop_outliers, frame_problem
 from src.gallery import Gallery
+from src.memory import EncounterMemory
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 ENROLL_TEXT_SCALE = 0.75   # bigger than the live app's status text (0.45)
@@ -128,7 +129,12 @@ def main():
         name = gallery.display_name(args.remove)
         gallery.remove_person(args.remove)
         gallery.save()
-        print(f"removed {args.remove} ({name})")
+        # Unenrolling also deletes their encounter history: no record of a
+        # person should outlive their face data.
+        memory = EncounterMemory(config.MEMORY_PATH)
+        if memory.forget(args.remove):
+            memory.save()
+        print(f"removed {args.remove} ({name}) and their encounter history")
         return
     if not args.name:
         p.error("--name is required")

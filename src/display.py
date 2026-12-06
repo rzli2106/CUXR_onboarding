@@ -78,11 +78,12 @@ def draw_faces(frame: np.ndarray, faces) -> None:
 
 
 def draw_identity(frame: np.ndarray, face, name: str, score: float | None,
-                  known: bool) -> None:
+                  known: bool, details: list[str] = ()) -> None:
     """Box + name label for a recognized (green) or Unknown (orange) face.
 
     The score is shown as a raw similarity ("match 0.62"), never as a
-    percentage: it is not a probability.
+    percentage: it is not a probability. `details` (e.g. encounter count,
+    last seen) are drawn under the box.
     """
     ui = _ui(frame)
     color = (0, 200, 0) if known else (0, 165, 255)
@@ -96,6 +97,9 @@ def draw_identity(frame: np.ndarray, face, name: str, score: float | None,
     draw_text(frame, name, (x, name_y), color=color, scale=0.7)
     if score is not None:
         draw_text(frame, f"match {score:.2f}", (x, score_y), color=color, scale=0.5)
+    line_y = y + h + gap
+    for line in details:
+        line_y += draw_text(frame, line, (x, line_y + round(12 * ui)), color=color, scale=0.5) + gap
 
 
 def show(frame: np.ndarray, window: str = WINDOW_NAME) -> int:

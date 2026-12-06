@@ -79,6 +79,25 @@ python -m src.main --threshold 0.5
 python -m experiments.checkpoint4_recognition_eval
 ```
 
+### Encounter memory (Checkpoint 5)
+
+`python -m src.main` also keeps an encounter history per person in
+`data/memory.json` (gitignored) and shows "encounters: N" and "last seen ..."
+under each recognized face. Encounter starts/ends are printed in the terminal.
+
+- One encounter = one continuous visit. Gaps shorter than
+  `ABSENCE_GAP_SECONDS` (10 s) don't start a new one.
+- A sighting only counts after 3 frames within 1 s, so a single
+  misrecognized frame can't start or extend an encounter.
+- "Last seen" is the end of the previous encounter, not the current frame.
+- `python -m src.enroll --remove ID` also deletes that person's history.
+
+```bash
+# Replay the spec's encounter scenarios (continuous, brief loss, leave and
+# return, ...) through the debouncer and compare with the expected counts
+python -m experiments.checkpoint5_scenarios
+```
+
 Only embeddings are stored (`data/embeddings.npz`, `data/people.json`), never
 photos or frames. Both files, and `data/enroll_photos/`, are gitignored:
 face embeddings are biometric data.
